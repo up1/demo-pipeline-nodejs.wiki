@@ -3,6 +3,26 @@
 
 ## 1. Simple pipeline
 ```
+pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Hello Stage 1!'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Hello Stage 2!'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Hello Stage 3!'
+            }
+        }
+    }
+}
 ```
 
 ## 2. Refactor 1 :: Load from groovy script
