@@ -5,7 +5,7 @@
 ```
 ```
 
-## 2. Refactor 1 : Load from groovy script
+## 2. Refactor 1 :: Load from groovy script
 
 
 ### 2.1 Create files in folder `scripts`
