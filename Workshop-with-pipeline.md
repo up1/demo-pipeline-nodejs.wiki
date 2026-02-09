@@ -168,8 +168,11 @@ def call(Map config = [:]) {
 
 Try to add/commit /push to repository with tag !!
 
+### Add global shared library in Jenkins
+* Manage Jenkins -> System -> Global Trusted Pipeline Libraries
 
-Use in Jenkinsfile
+
+### Use in Jenkinsfile
 ```
 @Library('node-shared-library@v1.0.0') _
 
@@ -179,6 +182,32 @@ standardPipeline(
 )
 ```
 
-### Add global shared library in Jenkins
-* Manage Jenkins -> System -> Global Trusted Pipeline Libraries
+Or
+```
+@Library('node-shared-library@v1.0.0') _
+
+pipeline {
+    agent any
+    stages {
+        stage('Initialize') {
+            steps {
+                script {
+                    echo "Starting build for demo-nodejs"
+                    // Use NodeHelper directly
+                    def helper = new com.workshop.NodeHelper(this)
+                    helper.buildImage("", "")
+                }
+            }
+        }
+        stage('Build & Scan') {
+            steps {
+                script {
+                    echo "Building demo-nodejs..."
+                    
+                }
+            }
+        }
+    }
+}
+```
 
