@@ -1,5 +1,6 @@
 # Workshop with pipeline
 * Build -> Test -> Deploy
+* [Demo code](https://github.com/up1/demo-lib-jenkins-nodejs)
 
 ## 1. Simple pipeline
 ```
