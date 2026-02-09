@@ -100,3 +100,85 @@ pipeline {
     }
 }
 ```
+
+## 3. Use shared library
+* Create a new git repository
+```
+- src
+  - com
+    - workshop
+      - NodeHelper.groovy
+- vars
+  - standardPipeline.groovy
+```
+
+NodeHelper.groovy
+```
+package com.workshop
+
+class NodeHelper implements Serializable {
+    def steps
+    
+    NodeHelper(steps) {
+        this.steps = steps
+    }
+
+    def buildImage(String imageName, String tag) {
+        steps.echo "Building ${imageName}..."
+        steps.sh "echo Building Docker image ${imageName}:${tag}"
+    }
+
+    def scanImage(String imageName, String tag) {
+        steps.echo "Scanning ${imageName}..."
+    }
+
+    def pushImage(String imageName, String tag) {
+        steps.echo "Pushing ${imageName}..."
+    }
+}
+```
+
+standardPipeline.groovy
+```
+import com.workshop.NodeHelper
+
+def call(Map config = [:]) {
+    def nodeHelper = new NodeHelper(this)
+
+    pipeline {
+        agent any
+        stages {
+            stage('Initialize') {
+                steps {
+                    echo "Starting build for ${config.appName}"
+                }
+            }
+            stage('Build & Scan') {
+                steps {
+                    script {
+                        nodeHelper.buildImage(config.appName, config.version)
+                        nodeHelper.scanImage(config.appName, config.version)
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+Try to add/commit /push to repository with tag !!
+
+
+Use in Jenkinsfile
+```
+@Library('node-shared-library@v1.0.0') _
+
+standardPipeline(
+    appName: 'demo-nodejs',
+    version: '1.0.0'
+)
+```
+
+### Add global shared library in Jenkins
+* Manage Jenkins -> System -> Global Trusted Pipeline Libraries
+
